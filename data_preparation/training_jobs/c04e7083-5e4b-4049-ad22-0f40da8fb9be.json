@@ -1,0 +1,155 @@
+{
+  "artifact_verified": true,
+  "bank_id": "bank-1",
+  "completed_at": "2026-10-11T18:06:13.469422+00:00",
+  "created_at": "2026-10-11T18:06:12.878396+00:00",
+  "dataset_id": "german",
+  "error": null,
+  "job_id": "c04e7083-5e4b-4049-ad22-0f40da8fb9be",
+  "model": {
+    "parameters": {
+      "colsample_bytree": 1.0,
+      "learning_rate": 0.05,
+      "max_depth": -1,
+      "min_child_samples": 20,
+      "n_estimators": 100,
+      "n_jobs": 1,
+      "num_leaves": 31,
+      "objective": "binary",
+      "random_state": 42,
+      "reg_alpha": 0.0,
+      "reg_lambda": 0.0,
+      "subsample": 1.0,
+      "verbosity": -1
+    },
+    "spec": {
+      "dataset_id": "german",
+      "default_parameters": {
+        "colsample_bytree": 1.0,
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "num_leaves": 31,
+        "objective": "binary",
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0,
+        "subsample": 1.0,
+        "verbosity": -1
+      },
+      "dependency": {
+        "available": true,
+        "error": null,
+        "import_name": "lightgbm",
+        "package": "lightgbm",
+        "required": true,
+        "version": "4.7.0"
+      },
+      "display_name": "German Credit",
+      "implementation_class": "lightgbm.LGBMClassifier",
+      "model_key": "lightgbm",
+      "package": "lightgbm"
+    }
+  },
+  "phase2_run_id": "b6068e52-7fbb-4cab-93b1-39bbf346eaad",
+  "profile": "german_benchmark",
+  "progress_percent": 100,
+  "report": {
+    "artifact": {
+      "format": "joblib",
+      "path": "data_preparation\\models\\runs\\c04e7083-5e4b-4049-ad22-0f40da8fb9be\\bank-1\\model.joblib",
+      "sha256": "16767307857fb06ae874eaa0256ab176e237aa8c63d260ae043bd1b51d7a06ed",
+      "size_bytes": 343988,
+      "verified": true
+    },
+    "bank_id": "bank-1",
+    "created_at": "2026-10-11T18:06:13.439225+00:00",
+    "dataset_id": "german",
+    "duration_seconds": 0.531,
+    "feature_schema": {
+      "target": "target",
+      "transformed_feature_count": 68,
+      "transformed_feature_order_sha256": "47ad55e75791d53d528ba8cef62106cdfba9bff21c13fd00f79ee7ec30d45f69"
+    },
+    "federated_learning_compatibility": {
+      "reason": "Phase 3 persists a bank-local tree model only; privacy and cross-bank aggregation are not implemented.",
+      "status": "not_ready"
+    },
+    "job_id": "c04e7083-5e4b-4049-ad22-0f40da8fb9be",
+    "model": {
+      "implementation_class": "lightgbm.LGBMClassifier",
+      "key": "lightgbm",
+      "library_version": "4.7.0",
+      "package": "lightgbm",
+      "parameters": {
+        "colsample_bytree": 1.0,
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "num_leaves": 31,
+        "objective": "binary",
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0,
+        "subsample": 1.0,
+        "verbosity": -1
+      }
+    },
+    "model_version": "phase3-local-tree-v1",
+    "phase2_run_id": "b6068e52-7fbb-4cab-93b1-39bbf346eaad",
+    "preprocessing_version": "phase2-on-demand-v1",
+    "profile": "german_benchmark",
+    "status": "completed",
+    "training": {
+      "class_counts": {
+        "0": 392,
+        "1": 392
+      },
+      "feature_count": 68,
+      "holdout_used": false,
+      "resampling_repeated": false,
+      "rows": 784
+    },
+    "validation": {
+      "class_counts": {
+        "0": 98,
+        "1": 42
+      },
+      "metrics": {
+        "accuracy": 0.7214285714285714,
+        "balanced_accuracy": 0.685374149659864,
+        "class_mapping": {
+          "0": 0,
+          "1": 1
+        },
+        "confusion_matrix": [
+          [
+            76,
+            22
+          ],
+          [
+            17,
+            25
+          ]
+        ],
+        "f1": 0.5617977528089888,
+        "pr_auc": 0.5627333684929796,
+        "precision": 0.5319148936170213,
+        "prediction_rows": 140,
+        "recall": 0.5952380952380952,
+        "roc_auc": 0.7291059280855199
+      },
+      "resampled": false,
+      "rows": 140
+    },
+    "warnings": []
+  },
+  "report_available": true,
+  "stage": "completed",
+  "started_at": "2026-10-11T18:06:12.884509+00:00",
+  "status": "completed"
+}

@@ -1,0 +1,12 @@
+{
+  "source_document": "params.pdf",
+  "status": "UNRESOLVED",
+  "reason": "The referenced params.pdf was not present in the project workspace or the standard Downloads, Documents, or Desktop locations when Phase 2 was implemented. No loan-specific parameter requirements were inferred.",
+  "profiles": [
+    {"loan_type": "education", "display_name": "Education Loan", "status": "UNRESOLVED", "parameters": []},
+    {"loan_type": "home", "display_name": "Home Loan", "status": "UNRESOLVED", "parameters": []},
+    {"loan_type": "gold", "display_name": "Gold Loan", "status": "UNRESOLVED", "parameters": []},
+    {"loan_type": "personal", "display_name": "Personal Loan", "status": "UNRESOLVED", "parameters": []},
+    {"loan_type": "vehicle", "display_name": "Vehicle Loan", "status": "UNRESOLVED", "parameters": []}
+  ]
+}

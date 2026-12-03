@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#060B18] text-slate-100 font-sans;
+  }
+}
+
+/* Custom scrollbar for modern fintech look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A1128;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1C2C6B;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #273C8F;
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+  background: rgba(10, 17, 40, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(39, 60, 143, 0.28);
+}
+
+.glass-panel-hover {
+  transition: all 0.25s ease-in-out;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(0, 210, 255, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(0, 210, 255, 0.15);
+}
+
+.glow-text-cyan {
+  text-shadow: 0 0 16px rgba(0, 210, 255, 0.45);
+}
+
+.glow-text-blue {
+  text-shadow: 0 0 16px rgba(30, 100, 235, 0.45);
+}

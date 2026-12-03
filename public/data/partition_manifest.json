@@ -1,0 +1,962 @@
+{
+  "clients": [
+    {
+      "client_id": "bank-1",
+      "difference_from_training_population": {
+        "default_proportion_delta": 0.0,
+        "selected_feature_mean_comparison": {
+          "alter": {
+            "client_mean": 35.962857,
+            "mean_delta": 0.26521,
+            "training_pool_mean": 35.697647
+          },
+          "hoehe": {
+            "client_mean": 3253.375714,
+            "mean_delta": 5.147479,
+            "training_pool_mean": 3248.228235
+          },
+          "laufzeit": {
+            "client_mean": 20.867143,
+            "mean_delta": -0.106975,
+            "training_pool_mean": 20.974118
+          }
+        }
+      },
+      "display_name": "Bank 1 \u2022 German Credit",
+      "feature_columns": [
+        "laufkont",
+        "laufzeit",
+        "moral",
+        "verw",
+        "hoehe",
+        "sparkont",
+        "beszeit",
+        "rate",
+        "famges",
+        "buerge",
+        "wohnzeit",
+        "verm",
+        "alter",
+        "weitkred",
+        "wohn",
+        "bishkred",
+        "beruf",
+        "pers",
+        "telef",
+        "gastarb"
+      ],
+      "feature_count": 20,
+      "global_holdout_file": "global_holdout_test__german.csv",
+      "missing_value_rates": {},
+      "profile": "german_benchmark",
+      "quality_checks": {
+        "cross_client_overlap_checked_against": 25000,
+        "duplicate_rows": 0,
+        "duplicate_source_ids": 0,
+        "global_holdout_test_in_training": false,
+        "global_holdout_test_in_validation": false,
+        "training_validation_overlap": true
+      },
+      "selected_numeric_feature_summary": {
+        "alter": {
+          "count": 700,
+          "max": 75.0,
+          "mean": 35.962857,
+          "median": 34.0,
+          "min": 19.0,
+          "q25": 27.0,
+          "q75": 42.0,
+          "std": 11.356624
+        },
+        "hoehe": {
+          "count": 700,
+          "max": 18424.0,
+          "mean": 3253.375714,
+          "median": 2241.0,
+          "min": 250.0,
+          "q25": 1346.75,
+          "q75": 3933.0,
+          "std": 2909.17064
+        },
+        "laufzeit": {
+          "count": 700,
+          "max": 72.0,
+          "mean": 20.867143,
+          "median": 18.0,
+          "min": 4.0,
+          "q25": 12.0,
+          "q75": 24.0,
+          "std": 12.367622
+        }
+      },
+      "source_key": "german",
+      "source_path": "C:\\Users\\divya\\Downloads\\Major_BEFL\\german\\german.csv",
+      "status": "prepared",
+      "target_column": "target",
+      "target_distribution": {
+        "class_imbalance_ratio_non_default_to_default": 2.333333,
+        "counts": {
+          "0": 490,
+          "1": 210
+        },
+        "default_count": 210,
+        "default_proportion": 0.3,
+        "non_default_count": 490,
+        "non_default_proportion": 0.7,
+        "proportions": {
+          "0": 0.7,
+          "1": 0.3
+        }
+      },
+      "total_records": 700,
+      "training_records": 560,
+      "validation_records": 140
+    },
+    {
+      "client_id": "bank-2",
+      "difference_from_training_population": {
+        "default_proportion_delta": -0.121216,
+        "selected_feature_mean_comparison": {
+          "EDUCATION": {
+            "client_mean": 1.8428,
+            "mean_delta": -0.011945,
+            "training_pool_mean": 1.854745
+          },
+          "LIMIT_BAL": {
+            "client_mean": 175879.2,
+            "mean_delta": 8330.585098,
+            "training_pool_mean": 167548.614902
+          },
+          "SEX": {
+            "client_mean": 1.6166,
+            "mean_delta": 0.012365,
+            "training_pool_mean": 1.604235
+          }
+        }
+      },
+      "display_name": "Bank 2 \u2022 Taiwan Credit",
+      "feature_columns": [
+        "LIMIT_BAL",
+        "SEX",
+        "EDUCATION",
+        "MARRIAGE",
+        "AGE",
+        "PAY_0",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ],
+      "feature_count": 23,
+      "global_holdout_file": "global_holdout_test__taiwan.csv",
+      "missing_value_rates": {},
+      "profile": "taiwan_label_skew",
+      "quality_checks": {
+        "cross_client_overlap_checked_against": 20700,
+        "duplicate_rows": 0,
+        "duplicate_source_ids": 0,
+        "global_holdout_test_in_training": false,
+        "global_holdout_test_in_validation": false,
+        "training_validation_overlap": true
+      },
+      "selected_numeric_feature_summary": {
+        "EDUCATION": {
+          "count": 5000,
+          "max": 6.0,
+          "mean": 1.8428,
+          "median": 2.0,
+          "min": 0.0,
+          "q25": 1.0,
+          "q75": 2.0,
+          "std": 0.800055
+        },
+        "LIMIT_BAL": {
+          "count": 5000,
+          "max": 780000.0,
+          "mean": 175879.2,
+          "median": 150000.0,
+          "min": 10000.0,
+          "q25": 60000.0,
+          "q75": 250000.0,
+          "std": 132308.723096
+        },
+        "SEX": {
+          "count": 5000,
+          "max": 2.0,
+          "mean": 1.6166,
+          "median": 2.0,
+          "min": 1.0,
+          "q25": 1.0,
+          "q75": 2.0,
+          "std": 0.486214
+        }
+      },
+      "source_key": "taiwan",
+      "source_path": "C:\\Users\\divya\\Downloads\\Major_BEFL\\taiwan\\taiwan.csv",
+      "status": "prepared",
+      "target_column": "target",
+      "target_distribution": {
+        "class_imbalance_ratio_non_default_to_default": 9.0,
+        "counts": {
+          "0": 4500,
+          "1": 500
+        },
+        "default_count": 500,
+        "default_proportion": 0.1,
+        "non_default_count": 4500,
+        "non_default_proportion": 0.9,
+        "proportions": {
+          "0": 0.9,
+          "1": 0.1
+        }
+      },
+      "total_records": 5000,
+      "training_records": 4000,
+      "validation_records": 1000
+    },
+    {
+      "client_id": "bank-3",
+      "difference_from_training_population": {
+        "default_proportion_delta": -0.018616,
+        "selected_feature_mean_comparison": {
+          "EDUCATION": {
+            "client_mean": 2.1586,
+            "mean_delta": 0.303855,
+            "training_pool_mean": 1.854745
+          },
+          "LIMIT_BAL": {
+            "client_mean": 219769.536,
+            "mean_delta": 52220.921098,
+            "training_pool_mean": 167548.614902
+          },
+          "SEX": {
+            "client_mean": 1.8892,
+            "mean_delta": 0.284965,
+            "training_pool_mean": 1.604235
+          }
+        }
+      },
+      "display_name": "Bank 3 \u2022 Taiwan Credit",
+      "feature_columns": [
+        "LIMIT_BAL",
+        "SEX",
+        "EDUCATION",
+        "MARRIAGE",
+        "AGE",
+        "PAY_0",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ],
+      "feature_count": 23,
+      "global_holdout_file": "global_holdout_test__taiwan.csv",
+      "missing_value_rates": {},
+      "profile": "taiwan_feature_skew",
+      "quality_checks": {
+        "cross_client_overlap_checked_against": 20700,
+        "duplicate_rows": 0,
+        "duplicate_source_ids": 0,
+        "global_holdout_test_in_training": false,
+        "global_holdout_test_in_validation": false,
+        "training_validation_overlap": true
+      },
+      "selected_numeric_feature_summary": {
+        "EDUCATION": {
+          "count": 5000,
+          "max": 6.0,
+          "mean": 2.1586,
+          "median": 2.0,
+          "min": 1.0,
+          "q25": 2.0,
+          "q75": 3.0,
+          "std": 0.809596
+        },
+        "LIMIT_BAL": {
+          "count": 5000,
+          "max": 1000000.0,
+          "mean": 219769.536,
+          "median": 200000.0,
+          "min": 10000.0,
+          "q25": 110000.0,
+          "q75": 300000.0,
+          "std": 130128.958663
+        },
+        "SEX": {
+          "count": 5000,
+          "max": 2.0,
+          "mean": 1.8892,
+          "median": 2.0,
+          "min": 1.0,
+          "q25": 2.0,
+          "q75": 2.0,
+          "std": 0.313884
+        }
+      },
+      "source_key": "taiwan",
+      "source_path": "C:\\Users\\divya\\Downloads\\Major_BEFL\\taiwan\\taiwan.csv",
+      "status": "prepared",
+      "target_column": "target",
+      "target_distribution": {
+        "class_imbalance_ratio_non_default_to_default": 3.935834,
+        "counts": {
+          "0": 3987,
+          "1": 1013
+        },
+        "default_count": 1013,
+        "default_proportion": 0.2026,
+        "non_default_count": 3987,
+        "non_default_proportion": 0.7974,
+        "proportions": {
+          "0": 0.7974,
+          "1": 0.2026
+        }
+      },
+      "total_records": 5000,
+      "training_records": 4000,
+      "validation_records": 1000
+    },
+    {
+      "client_id": "bank-4",
+      "difference_from_training_population": {
+        "default_proportion_delta": 7.2e-05,
+        "selected_feature_mean_comparison": {
+          "AMT_CREDIT": {
+            "client_mean": 593338.0923,
+            "mean_delta": -5960.592227,
+            "training_pool_mean": 599298.684527
+          },
+          "AMT_INCOME_TOTAL": {
+            "client_mean": 165048.8967,
+            "mean_delta": -3884.733132,
+            "training_pool_mean": 168933.629832
+          },
+          "EXT_SOURCE_3": {
+            "client_mean": 0.512144,
+            "mean_delta": 0.00118,
+            "training_pool_mean": 0.510964
+          }
+        }
+      },
+      "display_name": "Bank 4 \u2022 Home Credit",
+      "feature_columns": [
+        "NAME_CONTRACT_TYPE",
+        "CODE_GENDER",
+        "FLAG_OWN_CAR",
+        "FLAG_OWN_REALTY",
+        "CNT_CHILDREN",
+        "AMT_INCOME_TOTAL",
+        "AMT_CREDIT",
+        "AMT_ANNUITY",
+        "AMT_GOODS_PRICE",
+        "NAME_INCOME_TYPE",
+        "NAME_EDUCATION_TYPE",
+        "NAME_FAMILY_STATUS",
+        "DAYS_BIRTH",
+        "DAYS_EMPLOYED",
+        "EXT_SOURCE_1",
+        "EXT_SOURCE_2",
+        "EXT_SOURCE_3"
+      ],
+      "feature_count": 17,
+      "global_holdout_file": "global_holdout_test__home_credit.csv",
+      "missing_value_rates": {
+        "AMT_GOODS_PRICE": 0.0006,
+        "EXT_SOURCE_1": 0.564,
+        "EXT_SOURCE_2": 0.0036,
+        "EXT_SOURCE_3": 0.2014
+      },
+      "profile": "home_credit_benchmark",
+      "quality_checks": {
+        "cross_client_overlap_checked_against": 20700,
+        "duplicate_rows": 0,
+        "duplicate_source_ids": 0,
+        "global_holdout_test_in_training": false,
+        "global_holdout_test_in_validation": false,
+        "training_validation_overlap": true
+      },
+      "selected_numeric_feature_summary": {
+        "AMT_CREDIT": {
+          "count": 5000,
+          "max": 2695500.0,
+          "mean": 593338.0923,
+          "median": 514154.25,
+          "min": 45000.0,
+          "q25": 270000.0,
+          "q75": 808650.0,
+          "std": 396045.283929
+        },
+        "AMT_INCOME_TOTAL": {
+          "count": 5000,
+          "max": 1800000.0,
+          "mean": 165048.8967,
+          "median": 139500.0,
+          "min": 31500.0,
+          "q25": 112500.0,
+          "q75": 202500.0,
+          "std": 93899.918323
+        },
+        "EXT_SOURCE_3": {
+          "count": 3993,
+          "max": 0.866731,
+          "mean": 0.512144,
+          "median": 0.53707,
+          "min": 0.000527,
+          "q25": 0.372334,
+          "q75": 0.670652,
+          "std": 0.195189
+        }
+      },
+      "source_key": "home_credit",
+      "source_path": "C:\\Users\\divya\\Downloads\\Major_BEFL\\home-credit-default-risk\\application_train.csv",
+      "status": "prepared",
+      "target_column": "target",
+      "target_distribution": {
+        "class_imbalance_ratio_non_default_to_default": 11.376238,
+        "counts": {
+          "0": 4596,
+          "1": 404
+        },
+        "default_count": 404,
+        "default_proportion": 0.0808,
+        "non_default_count": 4596,
+        "non_default_proportion": 0.9192,
+        "proportions": {
+          "0": 0.9192,
+          "1": 0.0808
+        }
+      },
+      "total_records": 5000,
+      "training_records": 4000,
+      "validation_records": 1000
+    },
+    {
+      "client_id": "bank-5",
+      "difference_from_training_population": {
+        "default_proportion_delta": 0.050374,
+        "selected_feature_mean_comparison": {
+          "annual_inc": {
+            "client_mean": 76691.541719,
+            "mean_delta": 442.463401,
+            "training_pool_mean": 76249.078318
+          },
+          "fico_range_low": {
+            "client_mean": 695.7835,
+            "mean_delta": -0.402516,
+            "training_pool_mean": 696.186016
+          },
+          "loan_amnt": {
+            "client_mean": 14507.4825,
+            "mean_delta": 85.982089,
+            "training_pool_mean": 14421.500411
+          }
+        }
+      },
+      "display_name": "Bank 5 \u2022 Lending Club",
+      "feature_columns": [
+        "loan_amnt",
+        "funded_amnt",
+        "term",
+        "int_rate",
+        "installment",
+        "grade",
+        "sub_grade",
+        "home_ownership",
+        "annual_inc",
+        "purpose",
+        "dti",
+        "delinq_2yrs",
+        "fico_range_low",
+        "fico_range_high",
+        "open_acc",
+        "pub_rec",
+        "revol_bal",
+        "revol_util",
+        "total_acc",
+        "mort_acc"
+      ],
+      "feature_count": 20,
+      "global_holdout_file": "global_holdout_test__lending_club.csv",
+      "missing_value_rates": {
+        "dti": 0.0003,
+        "mort_acc": 0.0386,
+        "revol_util": 0.0006
+      },
+      "profile": "lending_club_benchmark",
+      "quality_checks": {
+        "cross_client_overlap_checked_against": 15700,
+        "duplicate_rows": 0,
+        "duplicate_source_ids": 0,
+        "global_holdout_test_in_training": false,
+        "global_holdout_test_in_validation": false,
+        "training_validation_overlap": true
+      },
+      "selected_numeric_feature_summary": {
+        "annual_inc": {
+          "count": 10000,
+          "max": 6998721.0,
+          "mean": 76691.541719,
+          "median": 65000.0,
+          "min": 0.0,
+          "q25": 45000.0,
+          "q75": 90000.0,
+          "std": 89662.130198
+        },
+        "fico_range_low": {
+          "count": 10000,
+          "max": 845.0,
+          "mean": 695.7835,
+          "median": 690.0,
+          "min": 660.0,
+          "q25": 670.0,
+          "q75": 710.0,
+          "std": 31.657205
+        },
+        "loan_amnt": {
+          "count": 10000,
+          "max": 40000.0,
+          "mean": 14507.4825,
+          "median": 12000.0,
+          "min": 1000.0,
+          "q25": 8000.0,
+          "q75": 20000.0,
+          "std": 8710.661841
+        }
+      },
+      "source_key": "lending_club",
+      "source_path": "C:\\Users\\divya\\Downloads\\Major_BEFL\\lending club\\accepted_2007_to_2018Q4.csv\\accepted_2007_to_2018Q4.csv",
+      "status": "prepared",
+      "target_column": "target",
+      "target_distribution": {
+        "class_imbalance_ratio_non_default_to_default": 3.0,
+        "counts": {
+          "0": 7500,
+          "1": 2500
+        },
+        "default_count": 2500,
+        "default_proportion": 0.25,
+        "non_default_count": 7500,
+        "non_default_proportion": 0.75,
+        "proportions": {
+          "0": 0.75,
+          "1": 0.25
+        }
+      },
+      "total_records": 10000,
+      "training_records": 8000,
+      "validation_records": 2000
+    }
+  ],
+  "feature_schema": {
+    "partition_files_exclude_source_identifier": true,
+    "per_source": {
+      "german": {
+        "feature_columns": [
+          "laufkont",
+          "laufzeit",
+          "moral",
+          "verw",
+          "hoehe",
+          "sparkont",
+          "beszeit",
+          "rate",
+          "famges",
+          "buerge",
+          "wohnzeit",
+          "verm",
+          "alter",
+          "weitkred",
+          "wohn",
+          "bishkred",
+          "beruf",
+          "pers",
+          "telef",
+          "gastarb"
+        ],
+        "feature_count": 20,
+        "normalized_target_column": "target"
+      },
+      "home_credit": {
+        "feature_columns": [
+          "NAME_CONTRACT_TYPE",
+          "CODE_GENDER",
+          "FLAG_OWN_CAR",
+          "FLAG_OWN_REALTY",
+          "CNT_CHILDREN",
+          "AMT_INCOME_TOTAL",
+          "AMT_CREDIT",
+          "AMT_ANNUITY",
+          "AMT_GOODS_PRICE",
+          "NAME_INCOME_TYPE",
+          "NAME_EDUCATION_TYPE",
+          "NAME_FAMILY_STATUS",
+          "DAYS_BIRTH",
+          "DAYS_EMPLOYED",
+          "EXT_SOURCE_1",
+          "EXT_SOURCE_2",
+          "EXT_SOURCE_3"
+        ],
+        "feature_count": 17,
+        "normalized_target_column": "target"
+      },
+      "lending_club": {
+        "feature_columns": [
+          "loan_amnt",
+          "funded_amnt",
+          "term",
+          "int_rate",
+          "installment",
+          "grade",
+          "sub_grade",
+          "home_ownership",
+          "annual_inc",
+          "purpose",
+          "dti",
+          "delinq_2yrs",
+          "fico_range_low",
+          "fico_range_high",
+          "open_acc",
+          "pub_rec",
+          "revol_bal",
+          "revol_util",
+          "total_acc",
+          "mort_acc"
+        ],
+        "feature_count": 20,
+        "normalized_target_column": "target"
+      },
+      "taiwan": {
+        "feature_columns": [
+          "LIMIT_BAL",
+          "SEX",
+          "EDUCATION",
+          "MARRIAGE",
+          "AGE",
+          "PAY_0",
+          "PAY_2",
+          "PAY_3",
+          "PAY_4",
+          "PAY_5",
+          "PAY_6",
+          "BILL_AMT1",
+          "BILL_AMT2",
+          "BILL_AMT3",
+          "BILL_AMT4",
+          "BILL_AMT5",
+          "BILL_AMT6",
+          "PAY_AMT1",
+          "PAY_AMT2",
+          "PAY_AMT3",
+          "PAY_AMT4",
+          "PAY_AMT5",
+          "PAY_AMT6"
+        ],
+        "feature_count": 23,
+        "normalized_target_column": "target"
+      }
+    },
+    "schemas_are_source_specific": true
+  },
+  "integrity": {
+    "all_client_training_validation_disjoint": true,
+    "client_count": 5,
+    "cross_client_all_split_overlap_count": 0,
+    "cross_client_training_overlap_count": 0,
+    "global_holdout_excluded_from_client_training": true,
+    "global_holdout_test_overlap_count": 0,
+    "source_count": 4,
+    "source_records_assigned_to_clients": 25700,
+    "source_records_left_unused_in_training_pool": 1405547
+  },
+  "limitations": [
+    "This phase prepares partitions only; it does not implement local model training, encryption, differential privacy, or server-side aggregation.",
+    "Each benchmark keeps its own feature schema; cross-bank preprocessing is not fit on a combined feature table."
+  ],
+  "pipeline_version": "phase1-multi-benchmark-v2",
+  "seed": 42,
+  "source_datasets": {
+    "german": {
+      "feature_columns": [
+        "laufkont",
+        "laufzeit",
+        "moral",
+        "verw",
+        "hoehe",
+        "sparkont",
+        "beszeit",
+        "rate",
+        "famges",
+        "buerge",
+        "wohnzeit",
+        "verm",
+        "alter",
+        "weitkred",
+        "wohn",
+        "bishkred",
+        "beruf",
+        "pers",
+        "telef",
+        "gastarb"
+      ],
+      "format": "csv",
+      "holdout_file": "global_holdout_test__german.csv",
+      "id_column": null,
+      "identifier": "2893d84498a213ccae5fc084918fe7e3384bed415dd40a6cd166ba75cca27f28",
+      "label_mapping": {
+        "0": 1,
+        "1": 0
+      },
+      "numeric_feature_columns": [
+        "laufkont",
+        "laufzeit",
+        "moral",
+        "verw",
+        "hoehe",
+        "sparkont",
+        "beszeit",
+        "rate",
+        "famges",
+        "buerge",
+        "wohnzeit",
+        "verm",
+        "alter",
+        "weitkred",
+        "wohn",
+        "bishkred",
+        "beruf",
+        "pers",
+        "telef",
+        "gastarb"
+      ],
+      "path": "german\\german.csv",
+      "source_columns": 21,
+      "source_duplicate_rows": 0,
+      "source_label_distribution": {
+        "0": 700,
+        "1": 300
+      },
+      "source_missing_values": 0,
+      "source_rows": 1000,
+      "target_column": "kredit"
+    },
+    "home_credit": {
+      "feature_columns": [
+        "NAME_CONTRACT_TYPE",
+        "CODE_GENDER",
+        "FLAG_OWN_CAR",
+        "FLAG_OWN_REALTY",
+        "CNT_CHILDREN",
+        "AMT_INCOME_TOTAL",
+        "AMT_CREDIT",
+        "AMT_ANNUITY",
+        "AMT_GOODS_PRICE",
+        "NAME_INCOME_TYPE",
+        "NAME_EDUCATION_TYPE",
+        "NAME_FAMILY_STATUS",
+        "DAYS_BIRTH",
+        "DAYS_EMPLOYED",
+        "EXT_SOURCE_1",
+        "EXT_SOURCE_2",
+        "EXT_SOURCE_3"
+      ],
+      "format": "csv",
+      "holdout_file": "global_holdout_test__home_credit.csv",
+      "id_column": "SK_ID_CURR",
+      "identifier": "52e96b895b1112e1c853f670e58372719c8441c5ed1c57ac2f7fad559d784f5f",
+      "label_mapping": {
+        "0": 0,
+        "1": 1
+      },
+      "numeric_feature_columns": [
+        "CNT_CHILDREN",
+        "AMT_INCOME_TOTAL",
+        "AMT_CREDIT",
+        "AMT_ANNUITY",
+        "AMT_GOODS_PRICE",
+        "DAYS_BIRTH",
+        "DAYS_EMPLOYED",
+        "EXT_SOURCE_1",
+        "EXT_SOURCE_2",
+        "EXT_SOURCE_3"
+      ],
+      "path": "home-credit-default-risk\\application_train.csv",
+      "source_columns": 19,
+      "source_duplicate_rows": 0,
+      "source_label_distribution": {
+        "0": 282686,
+        "1": 24825
+      },
+      "source_missing_values": 235293,
+      "source_rows": 307511,
+      "target_column": "TARGET"
+    },
+    "lending_club": {
+      "feature_columns": [
+        "loan_amnt",
+        "funded_amnt",
+        "term",
+        "int_rate",
+        "installment",
+        "grade",
+        "sub_grade",
+        "home_ownership",
+        "annual_inc",
+        "purpose",
+        "dti",
+        "delinq_2yrs",
+        "fico_range_low",
+        "fico_range_high",
+        "open_acc",
+        "pub_rec",
+        "revol_bal",
+        "revol_util",
+        "total_acc",
+        "mort_acc"
+      ],
+      "format": "csv",
+      "holdout_file": "global_holdout_test__lending_club.csv",
+      "id_column": "id",
+      "identifier": "30a1f55ef4258fcc4920f04c34bb859783402001256bb2f3196a557b94e21a60",
+      "label_mapping": {
+        "Charged Off": 1,
+        "Fully Paid": 0
+      },
+      "numeric_feature_columns": [
+        "loan_amnt",
+        "funded_amnt",
+        "int_rate",
+        "installment",
+        "annual_inc",
+        "dti",
+        "delinq_2yrs",
+        "fico_range_low",
+        "fico_range_high",
+        "open_acc",
+        "pub_rec",
+        "revol_bal",
+        "revol_util",
+        "total_acc",
+        "mort_acc"
+      ],
+      "path": "lending club\\accepted_2007_to_2018Q4.csv\\accepted_2007_to_2018Q4.csv",
+      "source_columns": 22,
+      "source_duplicate_rows": 0,
+      "source_label_distribution": {
+        "0": 1076751,
+        "1": 268559
+      },
+      "source_missing_values": 48512,
+      "source_rows": 1345310,
+      "target_column": "loan_status"
+    },
+    "taiwan": {
+      "feature_columns": [
+        "LIMIT_BAL",
+        "SEX",
+        "EDUCATION",
+        "MARRIAGE",
+        "AGE",
+        "PAY_0",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ],
+      "format": "csv",
+      "holdout_file": "global_holdout_test__taiwan.csv",
+      "id_column": "ID",
+      "identifier": "bf15b02eb5a2c34f01f6d071083ecb7b8f4e803a4280a7ef497903d84c791c48",
+      "label_mapping": {
+        "0": 0,
+        "1": 1
+      },
+      "numeric_feature_columns": [
+        "LIMIT_BAL",
+        "SEX",
+        "EDUCATION",
+        "MARRIAGE",
+        "AGE",
+        "PAY_0",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ],
+      "path": "taiwan\\taiwan.csv",
+      "source_columns": 25,
+      "source_duplicate_rows": 0,
+      "source_label_distribution": {
+        "0": 23364,
+        "1": 6636
+      },
+      "source_missing_values": 0,
+      "source_rows": 30000,
+      "target_column": "default payment next month"
+    }
+  },
+  "split": {
+    "global_holdout_test_records": 252574,
+    "holdout_test_fraction": 0.15,
+    "local_validation_fraction": 0.2,
+    "source_holdout_records": {
+      "german": 150,
+      "home_credit": 46127,
+      "lending_club": 201797,
+      "taiwan": 4500
+    },
+    "training_pool_records": 1431247
+  },
+  "status": "ready"
+}

@@ -1,0 +1,33 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local ML preparation output contains benchmark rows and provenance IDs.
+data_preparation/output/
+data_preparation/preprocessed/
+data_preparation/jobs/
+data_preparation/.staging/
+data_preparation/__pycache__/
+backend/__pycache__/
+*.pyc

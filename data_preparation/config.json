@@ -1,0 +1,57 @@
+{
+  "sources": {
+    "german": {
+      "path": "../../german/german.csv",
+      "format": "csv",
+      "header_row": 0,
+      "target_column": "kredit",
+      "target_label_mapping": {"0": 1, "1": 0},
+      "categorical_columns": ["laufkont", "moral", "verw", "sparkont", "beszeit", "famges", "buerge", "wohnzeit", "verm", "weitkred", "wohn", "bishkred", "beruf", "pers", "telef", "gastarb"],
+      "features": {"feature_skew_columns": ["hoehe", "alter", "laufzeit"], "summary_columns": ["hoehe", "alter", "laufzeit"]}
+    },
+    "taiwan": {
+      "path": "../../taiwan/taiwan.csv",
+      "format": "csv",
+      "header_row": 1,
+      "id_column": "ID",
+      "target_column": "default payment next month",
+      "target_label_mapping": {"0": 0, "1": 1},
+      "categorical_columns": ["SEX", "EDUCATION", "MARRIAGE", "PAY_0", "PAY_2", "PAY_3", "PAY_4", "PAY_5", "PAY_6"],
+      "features": {"feature_skew_columns": ["LIMIT_BAL", "AGE", "BILL_AMT1"], "summary_columns": ["LIMIT_BAL", "AGE", "BILL_AMT1"]}
+    },
+    "home_credit": {
+      "path": "../../home-credit-default-risk/application_train.csv",
+      "format": "csv",
+      "header_row": 0,
+      "id_column": "SK_ID_CURR",
+      "target_column": "TARGET",
+      "target_label_mapping": {"0": 0, "1": 1},
+      "use_columns": ["SK_ID_CURR", "TARGET", "NAME_CONTRACT_TYPE", "CODE_GENDER", "FLAG_OWN_CAR", "FLAG_OWN_REALTY", "CNT_CHILDREN", "AMT_INCOME_TOTAL", "AMT_CREDIT", "AMT_ANNUITY", "AMT_GOODS_PRICE", "NAME_INCOME_TYPE", "NAME_EDUCATION_TYPE", "NAME_FAMILY_STATUS", "DAYS_BIRTH", "DAYS_EMPLOYED", "EXT_SOURCE_1", "EXT_SOURCE_2", "EXT_SOURCE_3"],
+      "categorical_columns": ["NAME_CONTRACT_TYPE", "CODE_GENDER", "FLAG_OWN_CAR", "FLAG_OWN_REALTY", "NAME_INCOME_TYPE", "NAME_EDUCATION_TYPE", "NAME_FAMILY_STATUS"],
+      "features": {"feature_skew_columns": ["AMT_INCOME_TOTAL", "AMT_CREDIT", "EXT_SOURCE_3"], "summary_columns": ["AMT_INCOME_TOTAL", "AMT_CREDIT", "EXT_SOURCE_3"]}
+    },
+    "lending_club": {
+      "path": "../../lending club/accepted_2007_to_2018Q4.csv/accepted_2007_to_2018Q4.csv",
+      "format": "csv",
+      "header_row": 0,
+      "id_column": "id",
+      "target_column": "loan_status",
+      "row_filter": {"column": "loan_status", "allowed_values": ["Fully Paid", "Charged Off"]},
+      "target_label_mapping": {"Fully Paid": 0, "Charged Off": 1},
+      "hash_full_file": false,
+      "use_columns": ["id", "loan_status", "loan_amnt", "funded_amnt", "term", "int_rate", "installment", "grade", "sub_grade", "annual_inc", "home_ownership", "purpose", "dti", "delinq_2yrs", "fico_range_low", "fico_range_high", "revol_bal", "revol_util", "total_acc", "open_acc", "pub_rec", "mort_acc"],
+      "categorical_columns": ["term", "grade", "sub_grade", "home_ownership", "purpose"],
+      "features": {"feature_skew_columns": ["loan_amnt", "annual_inc", "fico_range_low"], "summary_columns": ["loan_amnt", "annual_inc", "fico_range_low"]}
+    }
+  },
+  "seed": 42,
+  "split": {"holdout_test_fraction": 0.15, "local_validation_fraction": 0.20},
+  "output": {"directory": "output", "frontend_manifest": "../public/data/partition_manifest.json"},
+  "clients": [
+    {"client_id": "bank-1", "display_name": "Bank 1 • German Credit", "source_key": "german", "profile": "german_benchmark", "total_records": 700, "sampling": "iid"},
+    {"client_id": "bank-2", "display_name": "Bank 2 • Taiwan Credit", "source_key": "taiwan", "profile": "taiwan_label_skew", "total_records": 5000, "sampling": "label_skew", "positive_rate": 0.10},
+    {"client_id": "bank-3", "display_name": "Bank 3 • Taiwan Credit", "source_key": "taiwan", "profile": "taiwan_feature_skew", "total_records": 5000, "sampling": "feature_skew", "direction": "high", "candidate_fraction": 0.45},
+    {"client_id": "bank-4", "display_name": "Bank 4 • Home Credit", "source_key": "home_credit", "profile": "home_credit_benchmark", "total_records": 5000, "sampling": "iid"},
+    {"client_id": "bank-5", "display_name": "Bank 5 • Lending Club", "source_key": "lending_club", "profile": "lending_club_benchmark", "total_records": 10000, "sampling": "label_skew", "positive_rate": 0.25}
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "artifact": {
+    "format": "joblib",
+    "path": "data_preparation\\models\\runs\\9af989b7-9690-4d51-bd88-979dc807cff6\\bank-3\\model.joblib",
+    "sha256": "ba8e9881802eebd30ab5217ae39da48521afca0dcc2f0b30993849ccb665ac24",
+    "size_bytes": 353620,
+    "verified": true
+  },
+  "bank_id": "bank-3",
+  "created_at": "2026-10-11T18:40:15.313007+00:00",
+  "dataset_id": "taiwan",
+  "duration_seconds": 0.797,
+  "feature_schema": {
+    "target": "target",
+    "transformed_feature_count": 80,
+    "transformed_feature_order_sha256": "5a1621f5a9995e8c2a99705ab71716ed1a2d9132d4b60b3b7d31941f4f50f562"
+  },
+  "federated_learning_compatibility": {
+    "reason": "Phase 3 persists a bank-local tree model only; privacy and cross-bank aggregation are not implemented.",
+    "status": "not_ready"
+  },
+  "job_id": "9af989b7-9690-4d51-bd88-979dc807cff6",
+  "model": {
+    "implementation_class": "lightgbm.LGBMClassifier",
+    "key": "lightgbm",
+    "library_version": "4.7.0",
+    "package": "lightgbm",
+    "parameters": {
+      "colsample_bytree": 1.0,
+      "learning_rate": 0.05,
+      "max_depth": -1,
+      "min_child_samples": 20,
+      "n_estimators": 100,
+      "n_jobs": 1,
+      "num_leaves": 31,
+      "objective": "binary",
+      "random_state": 42,
+      "reg_alpha": 0.0,
+      "reg_lambda": 0.0,
+      "subsample": 1.0,
+      "verbosity": -1
+    }
+  },
+  "model_version": "phase3-local-tree-v1",
+  "phase2_run_id": "6610bb80-19fd-48f7-8bfe-c5bba22a888c",
+  "preprocessing_version": "phase2-on-demand-v1",
+  "profile": "taiwan_feature_skew",
+  "status": "completed",
+  "training": {
+    "class_counts": {
+      "0": 3190,
+      "1": 3190
+    },
+    "feature_count": 80,
+    "holdout_used": false,
+    "resampling_repeated": false,
+    "rows": 6380
+  },
+  "validation": {
+    "class_counts": {
+      "0": 797,
+      "1": 203
+    },
+    "metrics": {
+      "accuracy": 0.777,
+      "balanced_accuracy": 0.6600089003714669,
+      "class_mapping": {
+        "0": 0,
+        "1": 1
+      },
+      "confusion_matrix": [
+        [
+          683,
+          114
+        ],
+        [
+          109,
+          94
+        ]
+      ],
+      "f1": 0.45742092457420924,
+      "pr_auc": 0.4948221937143717,
+      "precision": 0.4519230769230769,
+      "prediction_rows": 1000,
+      "recall": 0.4630541871921182,
+      "roc_auc": 0.7327354426389602
+    },
+    "resampled": false,
+    "rows": 1000
+  },
+  "warnings": []
+}
