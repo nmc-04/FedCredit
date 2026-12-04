@@ -1,9 +1,8 @@
 """Central dataset-specific class-imbalance strategy registry.
 
 The registry is the only place where a dataset is mapped to an imbalance
-strategy. LendingClub is intentionally unavailable: no ADAAR specification or
-implementation exists in this project, and ADAAR is not substituted with
-ADASYN, SMOTE, or random oversampling.
+strategy. All configured strategies are explicit, deterministic, and applied
+to training data only by the on-demand preprocessing pipeline.
 """
 
 from __future__ import annotations
@@ -28,7 +27,7 @@ class StrategySpec:
     validated: bool
     supported_feature_types: tuple[str, ...]
     random_seed: int
-    target_ratio: float
+    sampling_strategy: str | float
     configuration: dict[str, Any]
     limitation: str | None = None
 
@@ -41,20 +40,19 @@ class StrategySpec:
 STRATEGY_REGISTRY: dict[str, StrategySpec] = {
     "german": StrategySpec(
         "german", "SMOTE", "native_smote", "smote-native-v1", True, True,
-        ("numeric", "categorical"), 42, 1.0, {"k_neighbors": 5, "balanced_tolerance": 0.10},
+        ("numeric", "categorical"), 42, "auto", {"k_neighbors": 5, "balanced_tolerance": 0.10},
     ),
     "taiwan": StrategySpec(
         "taiwan", "SMOTE", "native_smote", "smote-native-v1", True, True,
-        ("numeric", "categorical"), 42, 1.0, {"k_neighbors": 5, "balanced_tolerance": 0.10},
+        ("numeric", "categorical"), 42, "auto", {"k_neighbors": 5, "balanced_tolerance": 0.10},
     ),
     "home_credit": StrategySpec(
         "home_credit", "SMOTE", "native_smote", "smote-native-v1", True, True,
-        ("numeric", "categorical"), 42, 1.0, {"k_neighbors": 5, "balanced_tolerance": 0.10},
+        ("numeric", "categorical"), 42, "auto", {"k_neighbors": 5, "balanced_tolerance": 0.10},
     ),
     "lending_club": StrategySpec(
-        "lending_club", "ADAAR", "unavailable", "adaar-unspecified-v0", False, False,
-        ("numeric", "categorical"), 42, 1.0, {},
-        "ADAAR means Adaptive Data Augmentation and Rebalancing, but this project contains no sufficiently precise ADAAR specification or implementation. It is not substituted with ADASYN or another sampler.",
+        "lending_club", "SMOTE", "native_smote", "smote-native-v1", True, True,
+        ("numeric", "categorical"), 42, "auto", {"k_neighbors": 5, "balanced_tolerance": 0.10},
     ),
 }
 
@@ -75,6 +73,17 @@ def _class_counts(y: np.ndarray) -> dict[str, int]:
     return {str(int(label)): int(count) for label, count in zip(values, counts)}
 
 
+def _sampling_strategy_ratio(sampling_strategy: str | float) -> float:
+    if sampling_strategy == "auto":
+        return 1.0
+    if isinstance(sampling_strategy, bool) or not isinstance(sampling_strategy, (int, float)):
+        raise StrategyError("sampling_strategy must be 'auto' or a numeric minority/majority ratio.")
+    ratio = float(sampling_strategy)
+    if not 0 < ratio <= 1:
+        raise StrategyError("Numeric sampling_strategy must be greater than 0 and at most 1.")
+    return ratio
+
+
 def _normalise_categorical_groups(X: np.ndarray, groups: list[list[int]]) -> np.ndarray:
     result = np.asarray(X, dtype=np.float32).copy()
     for group in groups:
@@ -92,7 +101,7 @@ def smote_resample(
     categorical_groups: list[list[int]] | None,
     seed: int,
     k_neighbors: int = 5,
-    target_ratio: float = 1.0,
+    sampling_strategy: str | float = "auto",
     balanced_tolerance: float = 0.10,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, Any]]:
     """A deterministic, categorical-aware SMOTE implementation.
@@ -106,6 +115,7 @@ def smote_resample(
     y = np.asarray(y, dtype=np.int64)
     if X.ndim != 2 or len(X) != len(y):
         raise StrategyError("SMOTE requires a two-dimensional feature matrix and matching labels.")
+    target_ratio = _sampling_strategy_ratio(sampling_strategy)
     counts = _class_counts(y)
     if set(counts) != {"0", "1"}:
         raise StrategyError(f"SMOTE requires both binary classes; observed {counts}.")
@@ -118,6 +128,7 @@ def smote_resample(
         return X.copy(), y.copy(), np.zeros(len(y), dtype=bool), {
             "status": "skipped_balanced",
             "reason": "Training data is balanced within the configured tolerance.",
+            "sampling_strategy": sampling_strategy,
             "original_counts": counts,
             "result_counts": counts,
             "synthetic_samples": 0,
@@ -134,6 +145,7 @@ def smote_resample(
         return X.copy(), y.copy(), np.zeros(len(y), dtype=bool), {
             "status": "skipped_no_additional_samples",
             "reason": "Configured target distribution requires no additional samples.",
+            "sampling_strategy": sampling_strategy,
             "original_counts": counts,
             "result_counts": counts,
             "synthetic_samples": 0,
@@ -173,6 +185,7 @@ def smote_resample(
     return output_X, output_y, provenance, {
         "status": "resampled",
         "reason": "Native categorical-aware SMOTE balanced the local training target.",
+        "sampling_strategy": sampling_strategy,
         "original_counts": counts,
         "result_counts": result_counts,
         "synthetic_samples": synthetic_count,
@@ -188,6 +201,6 @@ def apply_strategy(dataset_id: str, X: np.ndarray, y: np.ndarray, categorical_gr
     return smote_resample(
         X, y, categorical_groups, seed,
         k_neighbors=int(spec.configuration["k_neighbors"]),
-        target_ratio=spec.target_ratio,
+        sampling_strategy=spec.sampling_strategy,
         balanced_tolerance=float(spec.configuration["balanced_tolerance"]),
     )

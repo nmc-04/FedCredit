@@ -228,6 +228,18 @@ class Phase3StatusVerificationTests(unittest.TestCase):
             self.assertEqual(report["job_id"], "job-3")
             self.assertIsNone(error)
 
+    def test_bank5_training_api_exposes_verified_smote_model(self):
+        from backend.service import latest_training
+
+        result = latest_training("bank-5", "bank", "bank-5")
+        self.assertEqual(result["status"], "completed")
+        self.assertTrue(result["report_available"])
+        self.assertTrue(result["artifact_verified"])
+        self.assertEqual(result["report"]["model"]["implementation_class"], "xgboost.XGBClassifier")
+        self.assertEqual(result["report"]["model_comparison"]["persisted_model"], "smote")
+        self.assertIn(result["report"]["model_comparison"]["validation_preferred_model"], {"baseline", "smote"})
+        self.assertTrue(result["report"]["training"]["holdout_evaluation_performed"])
+
 
 if __name__ == "__main__":
     unittest.main()

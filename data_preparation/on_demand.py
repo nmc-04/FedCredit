@@ -53,6 +53,9 @@ def _feature_groups(preprocessor: Any, transformed_names: list[str], categorical
         indices = [position[name] for name in names if name in position]
         if indices:
             groups.append(indices)
+    for name, index in position.items():
+        if name.startswith("missingindicator_"):
+            groups.append([index])
     return groups
 
 

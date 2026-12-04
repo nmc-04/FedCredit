@@ -8,7 +8,7 @@ from fastapi import HTTPException
 
 from backend.service import preprocessing_bank, preprocessing_banks
 from data_preparation.compatibility import build_compatibility_matrix
-from data_preparation.imbalance_strategies import StrategyError, apply_strategy, get_strategy, strategy_registry
+from data_preparation.imbalance_strategies import StrategyError, apply_strategy, get_strategy, smote_resample, strategy_registry
 from data_preparation.preprocess import PreparationError, fit_preprocessor, validate_partition_schema
 
 
@@ -20,9 +20,10 @@ class Phase2PreprocessingTests(unittest.TestCase):
         self.assertEqual(get_strategy("german").strategy_name, "SMOTE")
         self.assertEqual(get_strategy("taiwan").strategy_name, "SMOTE")
         self.assertEqual(get_strategy("home_credit").strategy_name, "SMOTE")
-        self.assertEqual(get_strategy("lending_club").strategy_name, "ADAAR")
-        self.assertFalse(get_strategy("lending_club").available)
-        self.assertNotIn("ADASYN", get_strategy("lending_club").implementation.upper())
+        self.assertEqual(get_strategy("lending_club").strategy_name, "SMOTE")
+        self.assertTrue(get_strategy("lending_club").available)
+        self.assertTrue(get_strategy("lending_club").validated)
+        self.assertEqual(get_strategy("lending_club").sampling_strategy, "auto")
 
     def test_smote_changes_training_only_and_preserves_provenance(self):
         X = np.array([[0.0], [1.0], [2.0], [10.0], [11.0], [12.0]], dtype=np.float32)
@@ -40,9 +41,31 @@ class Phase2PreprocessingTests(unittest.TestCase):
         self.assertEqual(int(synthetic.sum()), report["synthetic_samples"])
         self.assertEqual(len(out_X), len(out_y))
 
-    def test_adaar_is_not_claimed_when_unavailable(self):
-        with self.assertRaises(StrategyError):
-            apply_strategy("lending_club", np.ones((4, 2)), np.array([0, 0, 1, 1]), [], 42)
+    def test_lending_club_smote_is_available(self):
+        X = np.array([[0.0], [1.0], [2.0], [10.0], [11.0], [12.0], [13.0]], dtype=np.float32)
+        y = np.array([0, 0, 0, 0, 1, 1, 1], dtype=np.int64)
+        out_X, out_y, synthetic, report = apply_strategy("lending_club", X, y, [], 42)
+        self.assertEqual(report["sampling_strategy"], "auto")
+        self.assertEqual(report["result_counts"]["0"], report["result_counts"]["1"])
+        self.assertEqual(int(synthetic.sum()), report["synthetic_samples"])
+        self.assertEqual(len(out_X), len(out_y))
+
+    def test_smote_preserves_one_hot_and_missing_indicator_groups(self):
+        X = np.array([
+            [0.0, 1.0, 0.0, 0.0],
+            [1.0, 1.0, 0.0, 0.0],
+            [2.0, 0.0, 1.0, 1.0],
+            [3.0, 0.0, 1.0, 1.0],
+            [4.0, 0.0, 1.0, 0.0],
+            [5.0, 0.0, 1.0, 0.0],
+        ], dtype=np.float32)
+        y = np.array([0, 0, 0, 0, 1, 1], dtype=np.int64)
+        out_X, out_y, synthetic, report = smote_resample(X, y, [[1, 2], [3]], 42, sampling_strategy="auto")
+        self.assertEqual(report["sampling_strategy"], "auto")
+        synthetic_rows = out_X[synthetic]
+        self.assertTrue(np.all(np.isin(synthetic_rows[:, [1, 2, 3]], [0.0, 1.0])))
+        self.assertTrue(np.allclose(synthetic_rows[:, [1, 2]].sum(axis=1), 1.0))
+        self.assertTrue(np.all(np.isin(out_y, [0, 1])))
 
     def test_unknown_strategy_dataset_fails(self):
         with self.assertRaises(StrategyError):
@@ -95,6 +118,19 @@ class Phase2PreprocessingTests(unittest.TestCase):
             self.assertTrue((bank_dir / "train.npz").exists())
             self.assertTrue((bank_dir / "validation.npz").exists())
             self.assertTrue((bank_dir / "holdout.npz").exists())
+
+    def test_bank5_active_preprocessing_uses_training_only_smote(self):
+        latest = json.loads((ROOT / "data_preparation" / "preprocessed" / "latest" / "bank-5.json").read_text(encoding="utf-8"))
+        report = latest["report"]
+        self.assertEqual(report["status"], "completed")
+        self.assertTrue(report["phase3_ready"])
+        self.assertEqual(report["imbalance_strategy"]["configured"]["strategy_name"], "SMOTE")
+        self.assertEqual(report["imbalance_strategy"]["configured"]["sampling_strategy"], "auto")
+        self.assertEqual(report["imbalance_strategy"]["execution"]["synthetic_samples"], 4000)
+        self.assertFalse(report["imbalance_strategy"]["validation_resampled"])
+        self.assertFalse(report["imbalance_strategy"]["holdout_resampled"])
+        self.assertEqual(report["leakage_controls"]["fit_on"], "authorized_bank_training_only")
+        self.assertFalse(report["leakage_controls"]["holdout_used_for_fit"])
 
     def test_bank_scope_cannot_read_another_bank(self):
         self.assertEqual([item["bank_id"] for item in preprocessing_banks(x_role="bank", x_bank_id="bank-2")["banks"]], ["bank-2"])

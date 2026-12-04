@@ -1,0 +1,246 @@
+{
+  "bank_id": "bank-5",
+  "dataset_id": "lending_club",
+  "job_id": "a6f5082d-f5ea-471c-8e0c-514e3beb8eb3",
+  "report": {
+    "artifact": {
+      "format": "joblib",
+      "path": "data_preparation\\models\\runs\\a6f5082d-f5ea-471c-8e0c-514e3beb8eb3\\bank-5\\model.joblib",
+      "sha256": "c19043b7855427b1557b9d96e4ee4da3d140d68cf7b02e0edf75d6343fd77957",
+      "size_bytes": 270779,
+      "verified": true
+    },
+    "bank_id": "bank-5",
+    "created_at": "2026-12-03T07:12:14.490079+00:00",
+    "dataset_id": "lending_club",
+    "duration_seconds": 16.031,
+    "feature_schema": {
+      "target": "target",
+      "transformed_feature_count": 81,
+      "transformed_feature_order_sha256": "c567d6269f7d3c71379f5a0474935fa04b950e39ab5ed6dfdd9266368a0ef61a"
+    },
+    "federated_learning_compatibility": {
+      "reason": "Phase 3 persists a bank-local tree model only; privacy and cross-bank aggregation are not implemented.",
+      "status": "not_ready"
+    },
+    "holdout": {
+      "decision_threshold_reused_from_validation": 0.1962415724992752,
+      "metrics": {
+        "accuracy": 0.5492351224250113,
+        "balanced_accuracy": 0.6374927125253413,
+        "class_mapping": {
+          "0": 0,
+          "1": 1
+        },
+        "confusion_matrix": [
+          [
+            79235,
+            82278
+          ],
+          [
+            8685,
+            31599
+          ]
+        ],
+        "decision_threshold": 0.1962415724992752,
+        "f1": 0.4099480413334112,
+        "pr_auc": 0.3522111607490471,
+        "precision": 0.27748360072710027,
+        "prediction_rows": 201797,
+        "recall": 0.7844057193923145,
+        "roc_auc": 0.6997798307559473
+      },
+      "resampled": false,
+      "rows": 201797
+    },
+    "job_id": "a6f5082d-f5ea-471c-8e0c-514e3beb8eb3",
+    "model": {
+      "implementation_class": "xgboost.XGBClassifier",
+      "key": "xgboost",
+      "library_version": "2.1.4",
+      "package": "xgboost",
+      "parameters": {
+        "colsample_bytree": 0.9,
+        "eval_metric": "logloss",
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "min_child_weight": 1.0,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "objective": "binary:logistic",
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "tree_method": "hist",
+        "verbosity": 0
+      }
+    },
+    "model_comparison": {
+      "baseline": {
+        "holdout_metrics": {
+          "accuracy": 0.5619508714202887,
+          "balanced_accuracy": 0.6376294121455768,
+          "class_mapping": {
+            "0": 0,
+            "1": 1
+          },
+          "confusion_matrix": [
+            [
+              82639,
+              78874
+            ],
+            [
+              9523,
+              30761
+            ]
+          ],
+          "decision_threshold": 0.19725871086120605,
+          "f1": 0.4103682655300529,
+          "pr_auc": 0.35059765448363794,
+          "precision": 0.28057645824782235,
+          "prediction_rows": 201797,
+          "recall": 0.7636034157481879,
+          "roc_auc": 0.6964518703931329
+        },
+        "synthetic_rows": 0,
+        "training_rows": 8000,
+        "validation_metrics": {
+          "accuracy": 0.577,
+          "balanced_accuracy": 0.6386666666666667,
+          "class_mapping": {
+            "0": 0,
+            "1": 1
+          },
+          "confusion_matrix": [
+            [
+              773,
+              727
+            ],
+            [
+              119,
+              381
+            ]
+          ],
+          "decision_threshold": 0.19725871086120605,
+          "f1": 0.47388059701492535,
+          "pr_auc": 0.434067935660128,
+          "precision": 0.34386281588447654,
+          "prediction_rows": 2000,
+          "recall": 0.762,
+          "roc_auc": 0.6847
+        }
+      },
+      "persisted_model": "smote",
+      "selection_metric": "pr_auc",
+      "selection_note": "The SMOTE-trained XGBoost model is persisted as the configured Bank 5 pipeline. The validation comparison is retained transparently; no SMOTE improvement is claimed when the baseline has the stronger PR-AUC.",
+      "smote": {
+        "holdout_metrics": {
+          "accuracy": 0.5492351224250113,
+          "balanced_accuracy": 0.6374927125253413,
+          "class_mapping": {
+            "0": 0,
+            "1": 1
+          },
+          "confusion_matrix": [
+            [
+              79235,
+              82278
+            ],
+            [
+              8685,
+              31599
+            ]
+          ],
+          "decision_threshold": 0.1962415724992752,
+          "f1": 0.4099480413334112,
+          "pr_auc": 0.3522111607490471,
+          "precision": 0.27748360072710027,
+          "prediction_rows": 201797,
+          "recall": 0.7844057193923145,
+          "roc_auc": 0.6997798307559473
+        },
+        "synthetic_rows": 4000,
+        "training_rows": 12000,
+        "validation_metrics": {
+          "accuracy": 0.5655,
+          "balanced_accuracy": 0.6363333333333333,
+          "class_mapping": {
+            "0": 0,
+            "1": 1
+          },
+          "confusion_matrix": [
+            [
+              742,
+              758
+            ],
+            [
+              111,
+              389
+            ]
+          ],
+          "decision_threshold": 0.1962415724992752,
+          "f1": 0.4723740133576199,
+          "pr_auc": 0.42869173402436234,
+          "precision": 0.33914559721011334,
+          "prediction_rows": 2000,
+          "recall": 0.778,
+          "roc_auc": 0.6865906666666666
+        }
+      },
+      "validation_dataset_shared": true,
+      "validation_preferred_model": "baseline"
+    },
+    "model_version": "phase3-local-tree-v1",
+    "phase2_run_id": "278bd31b-7f27-467a-b6da-fc761eaf9ab2",
+    "preprocessing_version": "phase2-on-demand-v1",
+    "profile": "lending_club_benchmark",
+    "status": "completed",
+    "training": {
+      "class_counts": {
+        "0": 6000,
+        "1": 6000
+      },
+      "feature_count": 81,
+      "holdout_evaluation_performed": true,
+      "holdout_used": false,
+      "resampling_repeated": false,
+      "rows": 12000
+    },
+    "validation": {
+      "class_counts": {
+        "0": 1500,
+        "1": 500
+      },
+      "decision_threshold": 0.1962415724992752,
+      "metrics": {
+        "accuracy": 0.5655,
+        "balanced_accuracy": 0.6363333333333333,
+        "class_mapping": {
+          "0": 0,
+          "1": 1
+        },
+        "confusion_matrix": [
+          [
+            742,
+            758
+          ],
+          [
+            111,
+            389
+          ]
+        ],
+        "decision_threshold": 0.1962415724992752,
+        "f1": 0.4723740133576199,
+        "pr_auc": 0.42869173402436234,
+        "precision": 0.33914559721011334,
+        "prediction_rows": 2000,
+        "recall": 0.778,
+        "roc_auc": 0.6865906666666666
+      },
+      "resampled": false,
+      "rows": 2000
+    },
+    "warnings": []
+  }
+}

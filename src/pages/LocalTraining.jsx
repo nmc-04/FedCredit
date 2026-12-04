@@ -62,7 +62,7 @@ export const LocalTraining = () => {
   const stageNumbers = { validating_phase2_artifacts: 1, fitting_model: 2, evaluating_validation: 3, verifying_artifact: 4, completed: 4 };
   const stageIndex = stageNumbers[trainingStage] || 1;
   const preprocessingReady = preprocessing?.phase3_ready === true;
-  const configuredStrategy = datasetId === 'lending_club' ? 'ADAAR (unavailable)' : 'SMOTE';
+  const configuredStrategy = 'SMOTE';
 
   return (
     <div className="space-y-6 animate-fadeIn pb-8">
@@ -156,7 +156,6 @@ export const LocalTraining = () => {
           </div>
         )}
         {preprocessing && <div className="mt-3 grid grid-cols-2 gap-3 text-[11px] font-mono text-slate-400 md:grid-cols-4"><span>Validation: <strong className="text-slate-200">{JSON.stringify(preprocessing.class_distributions.validation_after)}</strong></span><span>Holdout: <strong className="text-slate-200">{JSON.stringify(preprocessing.class_distributions.holdout_after)}</strong></span><span>Features: <strong className="text-slate-200">{preprocessing.feature_counts.transformed}</strong></span><span>Run: <strong className="text-slate-200">{preprocessing.created_at}</strong></span></div>}
-        {datasetId === 'lending_club' && !preprocessing && <div className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">ADAAR is configured for Lending Club but is unavailable because its algorithm specification and implementation are not present. This dataset cannot be marked Phase 3-ready.</div>}
         {!preprocessing && !preprocessingStarting && !preprocessingLoading && <div className="mt-3 text-xs text-slate-500">No new preprocessing run has been completed for this bank.</div>}
       </div>
 

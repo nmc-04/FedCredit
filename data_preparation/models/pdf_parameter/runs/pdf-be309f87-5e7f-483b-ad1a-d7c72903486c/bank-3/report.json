@@ -1,0 +1,140 @@
+{
+  "artifact": {
+    "format": "joblib",
+    "path": "data_preparation\\models\\pdf_parameter\\runs\\pdf-be309f87-5e7f-483b-ad1a-d7c72903486c\\bank-3\\model.joblib",
+    "verified": true
+  },
+  "bank_id": "bank-3",
+  "created_at": "2026-12-03T09:23:59.108166+00:00",
+  "dataset_id": "taiwan",
+  "feature_schema": {
+    "bank_id": "bank-3",
+    "feature_count": 7,
+    "feature_order": [
+      "age",
+      "credit_history__PAY_0",
+      "credit_history__PAY_2",
+      "credit_history__PAY_3",
+      "credit_history__PAY_4",
+      "credit_history__PAY_5",
+      "credit_history__PAY_6"
+    ],
+    "parameter_order": [
+      "age",
+      "credit_history"
+    ],
+    "schema_sha256": "ebeb6dbd05a49b3a2f4d4332ffb20b3e5536eee9079a11961fc334f9bb3c0422",
+    "source_columns": [
+      "AGE",
+      "PAY_0",
+      "PAY_2",
+      "PAY_3",
+      "PAY_4",
+      "PAY_5",
+      "PAY_6"
+    ]
+  },
+  "federated_compatibility": {
+    "common_feature_intersection": [],
+    "reason": "Verified PDF mappings have no non-empty strict intersection across all five banks, and target horizons are not equivalent.",
+    "status": "blocked"
+  },
+  "holdout": {
+    "metrics": {
+      "accuracy": 0.7922222222222223,
+      "class_mapping": {
+        "0": 0,
+        "1": 1
+      },
+      "confusion_matrix": [
+        [
+          3062,
+          443
+        ],
+        [
+          492,
+          503
+        ]
+      ],
+      "decision_threshold": 0.28429883752990925,
+      "f1": 0.5182895414734673,
+      "pr_auc": 0.503740726817008,
+      "precision": 0.5317124735729387,
+      "prediction_rows": 4500,
+      "recall": 0.5055276381909548,
+      "roc_auc": 0.725502548405365
+    },
+    "rows": 4500
+  },
+  "parameters_used": [
+    "age",
+    "credit_history"
+  ],
+  "run_id": "pdf-be309f87-5e7f-483b-ad1a-d7c72903486c",
+  "status": "completed",
+  "target": {
+    "holdout": {
+      "excluded_rows": 0,
+      "mapping": {
+        "0": 0,
+        "1": 1
+      },
+      "reason": "Prepared partition already contains the normalized target.",
+      "source_column": "target"
+    },
+    "train": {
+      "excluded_rows": 0,
+      "mapping": {
+        "0": 0,
+        "1": 1
+      },
+      "reason": "Prepared partition already contains the normalized target.",
+      "source_column": "target"
+    },
+    "validation": {
+      "excluded_rows": 0,
+      "mapping": {
+        "0": 0,
+        "1": 1
+      },
+      "reason": "Prepared partition already contains the normalized target.",
+      "source_column": "target"
+    }
+  },
+  "track": "pdf-parameter-local-risk-model",
+  "training": {
+    "class_counts": {
+      "0": 3190,
+      "1": 810
+    },
+    "resampling": "none in separate PDF track; existing Bank 5 SMOTE benchmark remains untouched",
+    "rows": 4000
+  },
+  "validation": {
+    "metrics": {
+      "accuracy": 0.805,
+      "class_mapping": {
+        "0": 0,
+        "1": 1
+      },
+      "confusion_matrix": [
+        [
+          711,
+          86
+        ],
+        [
+          109,
+          94
+        ]
+      ],
+      "decision_threshold": 0.28429883752990925,
+      "f1": 0.4908616187989556,
+      "pr_auc": 0.49809632830497375,
+      "precision": 0.5222222222222223,
+      "prediction_rows": 1000,
+      "recall": 0.4630541871921182,
+      "roc_auc": 0.685810706405177
+    },
+    "rows": 1000
+  }
+}

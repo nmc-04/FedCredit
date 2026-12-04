@@ -226,11 +226,53 @@ def _load_arrays(run_dir: Path, schema: dict[str, Any]) -> tuple[np.ndarray, np.
     return X_train, y_train.astype(int), X_validation, y_validation.astype(int)
 
 
-def _evaluate(model: Any, X: np.ndarray, y: np.ndarray) -> dict[str, Any]:
-    predictions = np.asarray(model.predict(X)).astype(int)
-    probabilities = None
+def _load_holdout_arrays(run_dir: Path, schema: dict[str, Any]) -> tuple[np.ndarray, np.ndarray]:
+    try:
+        holdout = np.load(run_dir / "holdout.npz", allow_pickle=False)
+        X_holdout, y_holdout = holdout["X"], holdout["y"]
+    except (KeyError, OSError, ValueError) as error:
+        raise TrainingError(f"Unable to load Phase 2 holdout arrays: {error}") from error
+    if X_holdout.ndim != 2 or y_holdout.ndim != 1 or X_holdout.shape[0] != len(y_holdout):
+        raise TrainingError("Phase 2 holdout arrays have invalid dimensions.")
+    transformed = schema.get("transformed_feature_order") or []
+    if not transformed or X_holdout.shape[1] != len(transformed):
+        raise TrainingError("Phase 2 holdout dimensions do not match the transformed feature schema.")
+    if not np.issubdtype(X_holdout.dtype, np.floating) or not np.isfinite(X_holdout).all():
+        raise TrainingError("Phase 2 holdout features must be finite floating-point data.")
+    if not set(np.unique(y_holdout).tolist()).issubset({0, 1}):
+        raise TrainingError("Phase 2 holdout targets are not binary 0/1.")
+    return X_holdout, y_holdout.astype(int)
+
+
+def _predict_probabilities(model: Any, X: np.ndarray) -> np.ndarray | None:
     if hasattr(model, "predict_proba"):
-        probabilities = np.asarray(model.predict_proba(X))[:, 1]
+        return np.asarray(model.predict_proba(X))[:, 1]
+    return None
+
+
+def _select_threshold(y: np.ndarray, probabilities: np.ndarray) -> float:
+    """Select a decision threshold using validation predictions only."""
+    candidates = np.unique(np.concatenate((np.array([0.0, 0.5, 1.0]), probabilities)))
+    best_threshold = 0.5
+    best_key = (-1.0, -1.0, -1.0, float("-inf"))
+    for threshold in candidates:
+        predictions = (probabilities >= float(threshold)).astype(int)
+        f1 = float(f1_score(y, predictions, labels=[0, 1], zero_division=0))
+        recall = float(recall_score(y, predictions, labels=[0, 1], zero_division=0))
+        precision = float(precision_score(y, predictions, labels=[0, 1], zero_division=0))
+        key = (f1, recall, precision, -abs(float(threshold) - 0.5))
+        if key > best_key:
+            best_key = key
+            best_threshold = float(threshold)
+    return best_threshold
+
+
+def _evaluate(model: Any, X: np.ndarray, y: np.ndarray, threshold: float = 0.5) -> dict[str, Any]:
+    probabilities = _predict_probabilities(model, X)
+    if probabilities is not None:
+        predictions = (probabilities >= float(threshold)).astype(int)
+    else:
+        predictions = np.asarray(model.predict(X)).astype(int)
     metrics: dict[str, Any] = {
         "accuracy": float(accuracy_score(y, predictions)),
         "precision": float(precision_score(y, predictions, labels=[0, 1], zero_division=0)),
@@ -240,6 +282,7 @@ def _evaluate(model: Any, X: np.ndarray, y: np.ndarray) -> dict[str, Any]:
         "confusion_matrix": confusion_matrix(y, predictions, labels=[0, 1]).tolist(),
         "class_mapping": {"0": 0, "1": 1},
         "prediction_rows": int(len(predictions)),
+        "decision_threshold": float(threshold),
     }
     if probabilities is not None and len(np.unique(y)) == 2:
         metrics["roc_auc"] = float(roc_auc_score(y, probabilities))
@@ -248,6 +291,22 @@ def _evaluate(model: Any, X: np.ndarray, y: np.ndarray) -> dict[str, Any]:
         metrics["roc_auc"] = None
         metrics["pr_auc"] = None
     return metrics
+
+
+def _metrics_match(expected: dict[str, Any], actual: dict[str, Any]) -> bool:
+    if expected.keys() != actual.keys():
+        return False
+    for key, expected_value in expected.items():
+        actual_value = actual[key]
+        if isinstance(expected_value, float) or isinstance(actual_value, float):
+            if expected_value is None or actual_value is None:
+                if expected_value != actual_value:
+                    return False
+            elif not np.isclose(float(expected_value), float(actual_value), rtol=1e-12, atol=1e-12):
+                return False
+        elif expected_value != actual_value:
+            return False
+    return True
 
 
 def train_bank_model(
@@ -284,7 +343,50 @@ def train_bank_model(
         captured_warnings = [str(item.message) for item in emitted]
     if update:
         update("evaluating_validation")
-    metrics = _evaluate(model, X_validation, y_validation)
+    decision_threshold = 0.5
+    if dataset_id == "lending_club":
+        validation_probabilities = _predict_probabilities(model, X_validation)
+        if validation_probabilities is None:
+            raise TrainingError("Lending Club XGBoost must expose validation probabilities for threshold tuning.")
+        decision_threshold = _select_threshold(y_validation, validation_probabilities)
+    metrics = _evaluate(model, X_validation, y_validation, decision_threshold)
+
+    holdout_metrics = None
+    model_comparison = None
+    if dataset_id == "lending_club":
+        X_holdout, y_holdout = _load_holdout_arrays(phase2_dir, schema)
+        holdout_metrics = _evaluate(model, X_holdout, y_holdout, decision_threshold)
+        provenance_path = phase2_dir / "train_provenance.npy"
+        if not provenance_path.exists():
+            raise TrainingError("Lending Club Phase 2 artifacts are missing train provenance for baseline comparison.")
+        provenance = np.load(provenance_path, allow_pickle=False)
+        if len(provenance) != len(y_train):
+            raise TrainingError("Lending Club train provenance does not match the resampled training arrays.")
+        original_mask = provenance == "original"
+        if int(original_mask.sum()) == len(y_train) or int(original_mask.sum()) == 0:
+            raise TrainingError("Lending Club train provenance does not identify a distinct SMOTE baseline.")
+        baseline_model = _load_estimator(spec, parameters)
+        baseline_model.fit(X_train[original_mask], y_train[original_mask])
+        baseline_probabilities = _predict_probabilities(baseline_model, X_validation)
+        if baseline_probabilities is None:
+            raise TrainingError("Lending Club XGBoost baseline must expose validation probabilities.")
+        baseline_threshold = _select_threshold(y_validation, baseline_probabilities)
+        baseline_metrics = _evaluate(baseline_model, X_validation, y_validation, baseline_threshold)
+        baseline_holdout_metrics = _evaluate(baseline_model, X_holdout, y_holdout, baseline_threshold)
+        validation_preferred_model = (
+            "smote"
+            if metrics["pr_auc"] >= baseline_metrics["pr_auc"]
+            else "baseline"
+        )
+        model_comparison = {
+            "validation_dataset_shared": True,
+            "selection_metric": "pr_auc",
+            "smote": {"training_rows": int(len(y_train)), "synthetic_rows": int((~original_mask).sum()), "validation_metrics": metrics, "holdout_metrics": holdout_metrics},
+            "baseline": {"training_rows": int(original_mask.sum()), "synthetic_rows": 0, "validation_metrics": baseline_metrics, "holdout_metrics": baseline_holdout_metrics},
+            "validation_preferred_model": validation_preferred_model,
+            "persisted_model": "smote",
+            "selection_note": "The SMOTE-trained XGBoost model is persisted as the configured Bank 5 pipeline. The validation comparison is retained transparently; no SMOTE improvement is claimed when the baseline has the stronger PR-AUC.",
+        }
     model_root = root / "data_preparation" / "models"
     runs_root = model_root / "runs" / run_id / bank_id
     staging = runs_root.parent / f".staging-{bank_id}"
@@ -295,11 +397,11 @@ def train_bank_model(
     joblib.dump(model, model_path)
     try:
         restored = joblib.load(model_path)
-        restored_metrics = _evaluate(restored, X_validation, y_validation)
+        restored_metrics = _evaluate(restored, X_validation, y_validation, decision_threshold)
     except Exception as error:
         shutil.rmtree(staging, ignore_errors=True)
         raise TrainingError(f"Saved model artifact failed verification: {error}") from error
-    if restored_metrics != metrics:
+    if not _metrics_match(metrics, restored_metrics):
         shutil.rmtree(staging, ignore_errors=True)
         raise TrainingError("Saved model verification metrics do not match the in-memory model.")
     if update:
@@ -321,8 +423,10 @@ def train_bank_model(
         "model": {"key": spec.model_key, "implementation_class": spec.implementation_class, "package": spec.package_name, "library_version": dependency["version"], "parameters": parameters},
         "phase2_run_id": phase2_report["run_id"],
         "preprocessing_version": phase2_report["preprocessing_version"],
-        "training": {"rows": int(len(y_train)), "class_counts": _counts(y_train), "feature_count": int(X_train.shape[1]), "resampling_repeated": False, "holdout_used": False},
-        "validation": {"rows": int(len(y_validation)), "class_counts": _counts(y_validation), "resampled": False, "metrics": metrics},
+        "training": {"rows": int(len(y_train)), "class_counts": _counts(y_train), "feature_count": int(X_train.shape[1]), "resampling_repeated": False, "holdout_used": False, "holdout_evaluation_performed": holdout_metrics is not None},
+        "validation": {"rows": int(len(y_validation)), "class_counts": _counts(y_validation), "resampled": False, "metrics": metrics, "decision_threshold": decision_threshold},
+        "holdout": ({"rows": int(len(y_holdout)), "resampled": False, "metrics": holdout_metrics, "decision_threshold_reused_from_validation": decision_threshold} if holdout_metrics is not None else None),
+        "model_comparison": model_comparison,
         "duration_seconds": round(time.monotonic() - started, 6),
         "warnings": captured_warnings,
         "artifact": artifact,

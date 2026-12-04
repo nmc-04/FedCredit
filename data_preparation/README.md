@@ -34,10 +34,14 @@ ignored by version control. The React app reads metadata through
 labelled fallback when the API is unavailable. No raw rows are sent to the
 frontend.
 
-Phase 2 uses training-only median/mode imputation, scaling, one-hot encoding,
-and training-only class sample weights. Validation and each source-specific
-global holdout are transformed without refitting or resampling. Because the
-benchmarks have different columns, each bank retains its own source schema.
+Phase 2 uses training-only median/mode imputation, scaling, and one-hot
+encoding. The active on-demand path applies each dataset's registered
+training-only imbalance strategy; Bank 5 Lending Club uses categorical-aware
+SMOTE with `sampling_strategy="auto"` and seed `42`. Validation and each
+source-specific global holdout are transformed without refitting or resampling.
+The legacy batch path retains its historical training sample-weight behavior
+and is not the API path. Because the benchmarks have different columns, each
+bank retains its own source schema.
 
 The five loan categories are listed in `loan_profiles.json`. The referenced
 `params.pdf` was not available during implementation, so all five compatibility

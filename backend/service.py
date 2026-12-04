@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import threading
+import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -99,7 +100,14 @@ class JobStore:
         path = self._path(item["job_id"])
         temp = path.with_suffix(".tmp")
         temp.write_text(json.dumps(item, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        temp.replace(path)
+        for attempt in range(5):
+            try:
+                temp.replace(path)
+                break
+            except PermissionError:
+                if attempt == 4:
+                    raise
+                time.sleep(0.05 * (attempt + 1))
 
     def create(self, bank_id: str, dataset_id: str, profile: str | None) -> dict[str, Any]:
         with self.lock:
