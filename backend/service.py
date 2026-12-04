@@ -21,6 +21,7 @@ from data_preparation.preprocess import PreparationError
 from data_preparation.model_registry import ModelRegistryError, registry_as_dict, resolve_model, validate_parameters
 from data_preparation.training import TrainingError, dependency_status, train_bank_model, verify_persisted_training_result
 
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data_preparation"
 PHASE1_MANIFEST = DATA_DIR / "output" / "manifest.json"
@@ -29,6 +30,16 @@ JOBS_DIR = DATA_DIR / "jobs"
 TRAINING_JOBS_DIR = DATA_DIR / "training_jobs"
 
 app = FastAPI(title="Federated Credit Risk Local Training API", version="3.0.0")
+
+try:
+    from .routes.pdf_audit import router as pdf_audit_router
+    from .routes.datasets import router as datasets_router
+except ImportError:  # Supports launching from the backend directory as well.
+    from routes.pdf_audit import router as pdf_audit_router
+    from routes.datasets import router as datasets_router
+
+app.include_router(pdf_audit_router)
+app.include_router(datasets_router)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 

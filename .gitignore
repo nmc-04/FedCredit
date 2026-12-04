@@ -40,3 +40,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Temporary ML model files
+tmplnemu57o/
